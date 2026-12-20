@@ -1,0 +1,8 @@
+{
+  "name": "approval.name",
+  "icon": "receipt",
+  "category": "Finance",
+  "title": "{{title}}",
+  "summary": ["expenseType", "amount"],
+  "startFormOrder": ["title", "expenseType", "amount", "expenseDate", "description"]
+}

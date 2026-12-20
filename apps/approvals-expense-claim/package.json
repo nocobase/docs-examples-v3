@@ -1,0 +1,13 @@
+{
+  "name": "approvals-expense-claim-kit",
+  "private": true,
+  "type": "commonjs",
+  "packageManager": "pnpm@11.28.5",
+  "scripts": {
+    "demo": "node scripts/demo-data.cjs",
+    "capture": "node scripts/capture.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

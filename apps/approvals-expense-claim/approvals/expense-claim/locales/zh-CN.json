@@ -1,0 +1,18 @@
+{
+  "approval.name": "费用报销",
+  "field.title": "标题",
+  "field.expenseType": "费用类型",
+  "option.expenseType.travel": "差旅",
+  "option.expenseType.meals": "餐饮",
+  "option.expenseType.office": "办公用品",
+  "field.amount": "金额",
+  "field.expenseDate": "费用日期",
+  "field.description": "说明",
+  "help.description": "这笔费用的用途",
+  "node.mgr": "经理审批",
+  "node.big": "金额判断",
+  "br.big.over1k": "超过 1000 美元",
+  "br.big.other": "1000 美元及以下",
+  "node.fin": "财务审批",
+  "node.cc": "抄送应付会计"
+}

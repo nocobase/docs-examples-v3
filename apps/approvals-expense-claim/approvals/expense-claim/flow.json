@@ -1,0 +1,36 @@
+{
+  "start": { "allUsers": true, "draft": true },
+  "settings": { "withdraw": "beforeFirstAction" },
+  "nodes": [
+    {
+      "key": "mgr",
+      "type": "approve",
+      "name": "node.mgr",
+      "assignee": { "type": "env" },
+      "actions": { "return": ["applicant"] }
+    },
+    {
+      "key": "big",
+      "type": "branch",
+      "name": "node.big",
+      "branches": [
+        {
+          "key": "over1k",
+          "name": "br.big.over1k",
+          "when": "values.amount > 1000",
+          "nodes": [
+            {
+              "key": "fin",
+              "type": "approve",
+              "name": "node.fin",
+              "assignee": { "type": "env" },
+              "actions": { "return": ["applicant", "previous"] }
+            }
+          ]
+        },
+        { "key": "other", "name": "br.big.other", "else": true, "nodes": [] }
+      ]
+    },
+    { "key": "cc", "type": "cc", "name": "node.cc", "to": [{ "type": "env" }] }
+  ]
+}

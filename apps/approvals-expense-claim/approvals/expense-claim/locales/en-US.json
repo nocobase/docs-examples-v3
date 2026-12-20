@@ -1,0 +1,18 @@
+{
+  "approval.name": "Expense claim",
+  "field.title": "Title",
+  "field.expenseType": "Expense type",
+  "option.expenseType.travel": "Travel",
+  "option.expenseType.meals": "Meals",
+  "option.expenseType.office": "Office supplies",
+  "field.amount": "Amount",
+  "field.expenseDate": "Expense date",
+  "field.description": "Description",
+  "help.description": "What the expense was for",
+  "node.mgr": "Manager review",
+  "node.big": "Amount check",
+  "br.big.over1k": "Over $1,000",
+  "br.big.other": "$1,000 or less",
+  "node.fin": "Finance review",
+  "node.cc": "Copy to accounts payable"
+}
