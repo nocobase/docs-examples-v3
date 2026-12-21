@@ -42,6 +42,14 @@ async function act(page, id, action, comment, { target, capture } = {}) {
   await open(admin, '/settings/approvals/flows/expense-claim/1/flow');
   await admin.getByRole('button', { name: 'Enable', exact: true }).click();
   await admin.waitForTimeout(1500);
+  // Approvals Pro asks for confirmation, with the change summary and an option to enable the flow too.
+  const confirm = admin.getByRole('dialog');
+  if (await confirm.count()) {
+    await confirm.getByRole('checkbox', { name: 'Also enable this approval flow' }).check();
+    await shot(admin, 'pro-enable-version');
+    await confirm.getByRole('button', { name: 'Enable', exact: true }).click();
+    await admin.waitForTimeout(1500);
+  }
 
   const alice = await session('alice');
   await fill(alice, claims[0]);
