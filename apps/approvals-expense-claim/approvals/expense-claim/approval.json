@@ -4,5 +4,11 @@
   "category": "Finance",
   "title": "{{title}}",
   "summary": ["expenseType", "amount"],
-  "startFormOrder": ["title", "expenseType", "amount", "expenseDate", "description"]
+  "startFormOrder": [
+    "title",
+    "expenseType",
+    "amount",
+    "expenseDate",
+    "description"
+  ]
 }

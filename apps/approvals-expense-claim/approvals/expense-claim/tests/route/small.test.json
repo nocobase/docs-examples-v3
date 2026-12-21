@@ -1,7 +1,15 @@
 {
   "title": "A claim of $1,000 or less skips finance",
   "steps": [
-    { "action": "submit", "values": { "title": "Client lunch", "expenseType": "meals", "amount": 1000, "expenseDate": "2026-12-18" } },
+    {
+      "action": "submit",
+      "values": {
+        "title": "Client lunch",
+        "expenseType": "meals",
+        "amount": 1000,
+        "expenseDate": "2026-12-18"
+      }
+    },
     { "action": "approve", "as": "mike", "comment": "OK" },
     { "expect": "document", "status": "approved" },
     { "expect": "copies", "actor": "carol", "count": 1, "read": false }

@@ -24,7 +24,10 @@
               "type": "approve",
               "name": "node.fin",
               "assignee": { "type": "env" },
-              "actions": { "return": ["applicant", "previous"] }
+              "actions": {
+                "return": ["applicant", "previous"],
+                "extensions": { "expense.requestInfo": true }
+              }
             }
           ]
         },

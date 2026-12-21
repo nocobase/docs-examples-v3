@@ -1,8 +1,19 @@
 {
   "fields": [
     { "name": "title", "type": "string", "validation": { "maxLength": 120 } },
-    { "name": "expenseType", "type": "enum", "values": ["travel", "meals", "office"] },
-    { "name": "amount", "type": "decimal", "interface": "money", "scale": 2, "ui": { "currency": "USD" }, "validation": { "minimum": 0 } },
+    {
+      "name": "expenseType",
+      "type": "enum",
+      "values": ["travel", "meals", "office"]
+    },
+    {
+      "name": "amount",
+      "type": "decimal",
+      "interface": "money",
+      "scale": 2,
+      "ui": { "currency": "USD" },
+      "validation": { "minimum": 0 }
+    },
     { "name": "expenseDate", "type": "date", "defaultValue": "{{today}}" },
     { "name": "description", "type": "text" }
   ]

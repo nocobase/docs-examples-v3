@@ -1,5 +1,5 @@
 // Shared browser helpers: 1440x900 viewport at device scale 2, English UI.
-const { chromium } = require('playwright');
+const { chromium } = require('@playwright/test');
 
 const APP_URL = process.env.APP_URL || 'http://127.0.0.1:13000';
 const BASE = `${APP_URL}/main`;
@@ -10,12 +10,29 @@ const PEOPLE = ['alice', 'mike', 'fiona', 'carol'];
 
 let browser;
 async function session(who) {
-  browser ??= await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: 'en-US', timezoneId: 'America/New_York' });
-  const [email, password] = who === 'admin' ? [process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD] : [`${who}@example.com`, DEMO_PASSWORD];
-  if (!PEOPLE.includes(who) && who !== 'admin') throw new Error(`Unknown person ${who}`);
-  const response = await context.request.post(`${BASE}/api/auth/sign-in/email`, { data: { email, password }, headers: { origin: ORIGIN } });
-  if (!response.ok()) throw new Error(`Sign-in failed for ${who}: ${response.status()}`);
+  browser ??= await chromium.launch(
+    process.env.CHROMIUM_PATH
+      ? { executablePath: process.env.CHROMIUM_PATH }
+      : {},
+  );
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 2,
+    locale: 'en-US',
+    timezoneId: 'America/New_York',
+  });
+  const [email, password] =
+    who === 'admin'
+      ? [process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD]
+      : [`${who}@example.com`, DEMO_PASSWORD];
+  if (!PEOPLE.includes(who) && who !== 'admin')
+    throw new Error(`Unknown person ${who}`);
+  const response = await context.request.post(
+    `${BASE}/api/auth/sign-in/email`,
+    { data: { email, password }, headers: { origin: ORIGIN } },
+  );
+  if (!response.ok())
+    throw new Error(`Sign-in failed for ${who}: ${response.status()}`);
   return context.newPage();
 }
 async function open(page, path) {

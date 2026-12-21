@@ -1,43 +1,29 @@
 {
   "actors": {
     "alice": {
-      "roles": [
-        "member"
-      ]
+      "roles": ["member"]
     },
     "mike": {
-      "roles": [
-        "member"
-      ]
+      "roles": ["member"]
     },
     "fiona": {
-      "roles": [
-        "member"
-      ]
+      "roles": ["member"]
     },
     "carol": {
-      "roles": [
-        "member"
-      ]
+      "roles": ["member"]
     }
   },
   "defaultApplicant": "alice",
   "env": {
     "nodes": {
       "mgr": {
-        "users": [
-          "mike"
-        ]
+        "users": ["mike"]
       },
       "fin": {
-        "users": [
-          "fiona"
-        ]
+        "users": ["fiona"]
       },
       "cc": {
-        "users": [
-          "carol"
-        ]
+        "users": ["carol"]
       }
     }
   }
