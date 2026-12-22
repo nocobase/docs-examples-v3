@@ -46,6 +46,6 @@ See [application conventions](apps/README.md).
 
 - [Customer Access](apps/customer-access/README.md): native authentication, independent business actions, owned-record and field policies, and scoped order reassignment.
 
-- [Approvals: expense claim](apps/approvals-expense-claim/README.md): a Community approval package with tests, fictional demo people and documents, and reproducible screenshots for the approvals guide.
+- [Approvals: expense claim](apps/approvals-expense-claim/README.MD): a Community approval package with tests, fictional demo people and documents, and reproducible screenshots for the approvals guide.
 
 - [Server localization](apps/server-localization/README.md): report messages in request and recipient languages, real session preferences, plugin overrides and localized API errors.
