@@ -26,6 +26,7 @@ Corresponding documentation:
 | `scripts/request-info.cjs`                                 | Runs Request info and Answer request in the browser and captures them                                                                                                                                            |
 | `scripts/raise-threshold.mjs`                              | Turns the package into its second delivery: finance review over $1,500                                                                                                                                           |
 | `scripts/capture.cjs`                                      | Captures the remaining screens, including the version history with V2 as a candidate                                                                                                                             |
+| `scripts/capture-pro.cjs`                                  | With Approvals Pro registered (see below): captures the designer, versions, transfer, add-signer and delegation screens                                                                                          |
 
 Everything else is the Default application template (`@nocobase/app-template-default` 3.0.0-beta.11).
 
@@ -96,8 +97,36 @@ Run these commands from `apps/approvals-expense-claim`. The people must exist be
 
 Screenshots are written to `screenshots/` at 1440×900, device scale 2, English interface, `America/New_York` time zone.
 
+## Optional: the Pro screens
+
+The application itself stays a Community application. To reproduce the Professional screenshots, work in a copy of it, with a commercial license and the [commercial package registry](https://docs.nocobase.com/core/developing-apps/overview/#configure-the-commercial-package-registry) configured. Do not commit these changes here.
+
+1. Add the designer's editor packages and register both plugins:
+
+   ```bash
+   pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight
+   pnpm nocobase plugin register approvals approvals-pro
+   ```
+
+2. In `server/config/index.ts`, replace `defineApprovalsConfig` from `@nocobase/app-plugin-approvals/server` with `defineApprovalsProConfig` from `@nocobase/app-plugin-approvals-pro/server`. In `package.json`, set `nocobase.edition` to `"pro"` so the sidebar shows the Pro badge.
+3. On a fresh database, create the people and import V1 as in steps 2 and 3 above, then run:
+
+   ```bash
+   mkdir -p screenshots
+   node scripts/demo-data.cjs
+   node scripts/capture-pro.cjs people
+   node scripts/raise-threshold.mjs approvals/expense-claim
+   # restart pnpm dev: V2 is imported as a candidate
+   node scripts/capture-pro.cjs design
+   node scripts/capture-pro.cjs signer
+   ```
+
+   `design` edits V2 online (it turns on Adding signers for Finance review) and then uses it.
+
 ## Verified
 
 On 2026-12-21, from a fresh SQLite database on Linux with Node.js 24.21.0 and pnpm 11.28.5, following the steps above: the first start skipped the import, `seed-users.sh` created the four people, the restart imported V1 with every person resolved, the offline and online checks reported no problems, `approvals test` passed 3 of 3 cases, `demo-data.cjs`, `request-info.cjs` and `capture.cjs` ran end to end, and V2 imported as a candidate after `raise-threshold.mjs`, where the tests passed again. `pnpm typecheck` passed.
 
-Not covered: delivery through email or other channels than the in-app inbox, and production builds (`pnpm build`).
+The Pro steps were run the same day from a copy of this directory with `@nocobase/app-plugin-approvals-pro` 3.0.0-beta.0 from the commercial registry: `config check`, `pnpm typecheck` and `pnpm build` passed, `approvals check` reported no problems, `approvals test` passed 3 of 3 cases, and `capture-pro.cjs` ran end to end on a fresh database.
+
+Not covered: delivery through email or other channels than the in-app inbox, and running a production build.

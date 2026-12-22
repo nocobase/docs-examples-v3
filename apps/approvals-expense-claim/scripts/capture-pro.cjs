@@ -49,10 +49,6 @@ async function design() {
   const admin = await session('admin');
   const designer = '/settings/approvals/flows/expense-claim/2/';
   await open(admin, designer + 'flow');
-  await shot(admin, 'designer-flow');
-  await admin.getByText('Manager review').first().click();
-  await admin.waitForTimeout(1000);
-  await shot(admin, 'designer-assignee');
   // Online editing of the delivered candidate: let finance request info and add signers.
   await admin.getByText('Finance review').first().click();
   await admin.waitForTimeout(1000);
@@ -67,7 +63,18 @@ async function design() {
     .scrollIntoViewIfNeeded();
   await shot(admin, 'pro-designer-actions');
   await admin.getByRole('tab', { name: 'Fields', exact: true }).last().click();
+  // Scrolling to the switch above also scrolled the page.
+  await admin
+    .getByRole('button', { name: 'Use this version' })
+    .scrollIntoViewIfNeeded();
   await shot(admin, 'designer-permissions');
+  // After the online edits the diagram marks the changed nodes, and the approval method is listed.
+  await open(admin, designer + 'flow');
+  await admin.getByText('Changed', { exact: true }).first().waitFor();
+  await shot(admin, 'designer-flow');
+  await admin.getByText('Manager review').first().click();
+  await admin.getByText('Approval method').waitFor();
+  await shot(admin, 'designer-assignee');
   await open(admin, designer + 'fields');
   await shot(admin, 'designer-form-fields');
   await open(admin, designer + 'notifications');
