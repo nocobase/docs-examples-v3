@@ -1,0 +1,39 @@
+{
+  "fields": {
+    "title": {
+      "start": "req",
+      "resubmit": "edit",
+      "mgr": "read",
+      "fin": "read",
+      "cc": "read"
+    },
+    "expenseType": {
+      "start": "req",
+      "resubmit": "edit",
+      "mgr": "read",
+      "fin": "read",
+      "cc": "read"
+    },
+    "amount": {
+      "start": "req",
+      "resubmit": "edit",
+      "mgr": "read",
+      "fin": "read",
+      "cc": "read"
+    },
+    "expenseDate": {
+      "start": "req",
+      "resubmit": "edit",
+      "mgr": "read",
+      "fin": "read",
+      "cc": "read"
+    },
+    "description": {
+      "start": "edit",
+      "resubmit": "edit",
+      "mgr": "read",
+      "fin": "read",
+      "cc": "hide"
+    }
+  }
+}

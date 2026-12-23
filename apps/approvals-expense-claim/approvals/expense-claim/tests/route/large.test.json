@@ -1,0 +1,16 @@
+{
+  "title": "A claim over $1,000 goes to finance",
+  "steps": [
+    {
+      "action": "submit",
+      "values": {
+        "title": "Conference trip",
+        "expenseType": "travel",
+        "amount": 1850,
+        "expenseDate": "2026-12-18"
+      }
+    },
+    { "action": "approve", "as": "mike" },
+    { "expect": "pendingExactly", "tasks": { "fin": ["fiona"] } }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Finance asks the manager for more information",
+  "steps": [
+    {
+      "action": "submit",
+      "values": {
+        "title": "Client dinner",
+        "expenseType": "meals",
+        "amount": 1240,
+        "expenseDate": "2026-12-17"
+      }
+    },
+    { "action": "approve", "as": "mike" },
+    {
+      "action": "executeAction",
+      "as": "fiona",
+      "node": "fin",
+      "key": "expense.requestInfo",
+      "input": {
+        "recipientId": { "$user": "mike" },
+        "comment": "Which client attended?"
+      },
+      "saveAs": "request"
+    },
+    {
+      "action": "executeAction",
+      "as": "mike",
+      "key": "expense.answerInfo",
+      "input": {
+        "requestId": { "$event": "request" },
+        "comment": "Northwind Traders, two people."
+      }
+    },
+    { "expect": "pendingExactly", "tasks": { "fin": ["fiona"] } },
+    {
+      "expect": "notices",
+      "items": [
+        { "type": "expense.infoRequested", "to": "mike" },
+        { "type": "expense.infoAnswered", "to": "fiona" }
+      ]
+    }
+  ]
+}
